@@ -1,10 +1,20 @@
 # Localfish ♟️🐟
 
+[![Download Latest Release](https://img.shields.io/github/v/release/AntonioPedro9/localfish?label=Download&style=for-the-badge)](https://github.com/AntonioPedro9/localfish/releases/latest)
+
 Desktop application built with Electron for importing, viewing, and reviewing chess games with local **Stockfish** engine analysis.
 
 ![Game Review Summary](./docs/screenshots/review-summary.png)
 
 ![Move-by-Move Analysis](./docs/screenshots/move-analysis.png)
+
+## Download
+
+Download the latest installer for your operating system from the **[GitHub Releases](https://github.com/AntonioPedro9/localfish/releases/latest)** page:
+
+- **Windows (x64):** `.exe` installer or portable
+- **macOS (Apple Silicon & Intel):** `.dmg` / `.zip`
+- **Linux (x64):** `.AppImage`
 
 ## Getting Started
 
