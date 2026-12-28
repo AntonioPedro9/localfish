@@ -1,0 +1,190 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      create_draft_release:
+        description: "Create a draft GitHub Release using the version in package.json"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify & resolve version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.resolve_version.outputs.version }}
+      tag: ${{ steps.resolve_version.outputs.tag }}
+      is_prerelease: ${{ steps.resolve_version.outputs.is_prerelease }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Resolve and validate release version
+        id: resolve_version
+        shell: bash
+        run: |
+          PACKAGE_VERSION=$(node -p "require('./package.json').version")
+          EXPECTED_TAG="v${PACKAGE_VERSION}"
+
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            if [ "${GITHUB_REF_NAME}" != "${EXPECTED_TAG}" ]; then
+              echo "::error::Git tag '${GITHUB_REF_NAME}' does not match package.json version '${EXPECTED_TAG}'."
+              exit 1
+            fi
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          else
+            RELEASE_TAG="${EXPECTED_TAG}"
+          fi
+
+          IS_PRERELEASE="false"
+          if [[ "${RELEASE_TAG}" == *-* ]]; then
+            IS_PRERELEASE="true"
+          fi
+
+          {
+            echo "version=${PACKAGE_VERSION}"
+            echo "tag=${RELEASE_TAG}"
+            echo "is_prerelease=${IS_PRERELEASE}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download Stockfish binary
+        run: npm run download:stockfish
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+  build:
+    name: Build (${{ matrix.platform_label }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform_label: linux
+            stockfish_platform: linux-x64
+            builder_args: --linux --x64
+            artifact_paths: dist/*.AppImage
+          - os: windows-latest
+            platform_label: windows
+            stockfish_platform: win32-x64
+            builder_args: --win --x64
+            artifact_paths: dist/*.exe
+          - os: macos-latest
+            platform_label: macos
+            stockfish_platform: darwin
+            builder_args: --mac --arm64 --x64
+            artifact_paths: |
+              dist/*.dmg
+              dist/*.zip
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download Stockfish binary
+        run: npm run download:stockfish -- --platform ${{ matrix.stockfish_platform }}
+
+      - name: Build application bundles
+        run: npm run build
+
+      - name: Package executables
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder ${{ matrix.builder_args }} --publish never
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: localfish-${{ matrix.platform_label }}
+          path: ${{ matrix.artifact_paths }}
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    needs: [verify, build]
+    if: ${{ github.ref_type == 'tag' || inputs.create_draft_release == true }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        shell: bash
+        working-directory: release-assets
+        run: |
+          LC_ALL=C sha256sum -- * > ../SHA256SUMS.txt
+          mv ../SHA256SUMS.txt ./SHA256SUMS.txt
+          ls -lh
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+          IS_PRERELEASE: ${{ needs.verify.outputs.is_prerelease }}
+          IS_DRAFT: ${{ github.ref_type != 'tag' }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release-assets/* --clobber
+          else
+            RELEASE_FLAGS=(
+              --title "Localfish ${RELEASE_TAG}"
+              --target "${TARGET_SHA}"
+              --generate-notes
+            )
+            if [ "${IS_PRERELEASE}" = "true" ]; then
+              RELEASE_FLAGS+=(--prerelease)
+            fi
+            if [ "${IS_DRAFT}" = "true" ]; then
+              RELEASE_FLAGS+=(--draft)
+            fi
+            gh release create "$RELEASE_TAG" release-assets/* "${RELEASE_FLAGS[@]}"
+          fi

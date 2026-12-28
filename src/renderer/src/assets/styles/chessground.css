@@ -1,0 +1,45 @@
+@import "@lichess-org/chessground/assets/chessground.base.css";
+@import "@lichess-org/chessground/assets/chessground.brown.css";
+@import "@lichess-org/chessground/assets/chessground.cburnett.css";
+
+.cg-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+cg-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+cg-board {
+  background-image: url("../images/board/brown.png");
+}
+
+.orientation-white .ranks :nth-child(even),
+.orientation-white .files :nth-child(even),
+.orientation-black .ranks :nth-child(odd),
+.orientation-black .files :nth-child(odd) {
+  color: #b58863;
+}
+
+.orientation-white .ranks :nth-child(odd),
+.orientation-white .files :nth-child(odd),
+.orientation-black .ranks :nth-child(even),
+.orientation-black .files :nth-child(even) {
+  color: #f0d9b5;
+}
+
+cg-board square.last-move {
+  background-color: var(--cg-last-move-bg, rgba(180, 220, 85, 0.45));
+  transition: background-color 0.15s ease;
+}
+
+.cg-wrap piece.knight.white {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zNyAzOWMtLjUtMTEtNC41LTIxLTExLTI2IC4yLTIuNSAyLTQuNSAxLTUuNS0xLjgtLjctMy41IDItNCA0LTMuNS4zLTguNSAxLTEzIDMuNUM4IDE2LjIgNyAxOC44IDcgMjEuOGMwIDIuNyAxIDQuMiAzIDUgMi41LjcgNS41LjIgNy41IDEuNyAxLjUgMS41LTEuNSA2LTMuNSAxMC41eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNC44IDkuMmMtLjYgMS40LTEuMSAyLjYtMS4xIDMuOCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxwYXRoIGQ9Ik0xNyAxNi44YzEtMSAyLjUtLjUgMy41LjUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTciIHI9Ii42IiBmaWxsPSIjMDAwIi8+PGVsbGlwc2UgY3g9IjguOCIgY3k9IjE5LjUiIHJ4PSIuNyIgcnk9IjEuMSIgZmlsbD0iIzAwMCIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTcuOCAyMi44YzEuNCAxIDMuNCAxIDUuMiAwIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS4zIi8+PHBhdGggZD0iTTE2LjUgMjhjMS4zIDMuNS43IDcuNS0xIDEwLjUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48L2c+PC9zdmc+") !important;
+}
+
+.cg-wrap piece.knight.black {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zNyAzOWMtLjUtMTEtNC41LTIxLTExLTI2IC4yLTIuNSAyLTQuNSAxLTUuNS0xLjgtLjctMy41IDItNCA0LTMuNS4zLTguNSAxLTEzIDMuNUM4IDE2LjIgNyAxOC44IDcgMjEuOGMwIDIuNyAxIDQuMiAzIDUgMi41LjcgNS41LjIgNy41IDEuNyAxLjUgMS41LTEuNSA2LTMuNSAxMC41eiIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNS41IDEzLjVjNiA1IDkuNSAxNCAxMCAyNSIgc3Ryb2tlPSIjZWNlY2VjIiBzdHJva2Utd2lkdGg9IjEuMyIvPjxwYXRoIGQ9Ik0yNC44IDkuMmMtLjYgMS40LTEuMSAyLjYtMS4xIDMuOCIgc3Ryb2tlPSIjZWNlY2VjIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxwYXRoIGQ9Ik0xNyAxNi44YzEtMSAyLjUtLjUgMy41LjUiIHN0cm9rZT0iI2VjZWNlYyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTciIHI9Ii42IiBmaWxsPSIjZWNlY2VjIi8+PGVsbGlwc2UgY3g9IjguOCIgY3k9IjE5LjUiIHJ4PSIuNyIgcnk9IjEuMSIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTcuOCAyMi44YzEuNCAxIDMuNCAxIDUuMiAwIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMS4zIi8+PHBhdGggZD0iTTE2LjUgMjhjMS4zIDMuNS43IDcuNS0xIDEwLjUiIHN0cm9rZT0iI2VjZWNlYyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48L2c+PC9zdmc+") !important;
+}

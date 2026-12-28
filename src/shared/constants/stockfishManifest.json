@@ -1,0 +1,69 @@
+{
+  "repository": "official-stockfish/Stockfish",
+  "releaseTag": "sf_19",
+  "resourcesDir": "stockfish",
+  "targets": [
+    {
+      "key": "linux-x64",
+      "legacyKey": "linux",
+      "os": "linux",
+      "arches": ["x64"],
+      "label": "Linux (x86_64)",
+      "assetName": "stockfish-linux-x86-64-universal.tar.gz",
+      "sha256": "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f",
+      "archiveType": "tar.gz",
+      "relativeDir": "linux-x64",
+      "executableSubpath": "stockfish/stockfish-linux-x86-64-universal",
+      "isExecutable": true
+    },
+    {
+      "key": "linux-arm64",
+      "os": "linux",
+      "arches": ["arm64"],
+      "label": "Linux (ARM64)",
+      "assetName": "stockfish-linux-arm64-universal.tar.gz",
+      "sha256": "fe26cfd1d9db4c8af3d21e24d9ff34cacb31c1f940085a7583da11796f2bac01",
+      "archiveType": "tar.gz",
+      "relativeDir": "linux-arm64",
+      "executableSubpath": "stockfish/stockfish-linux-arm64-universal",
+      "isExecutable": true
+    },
+    {
+      "key": "darwin",
+      "os": "darwin",
+      "arches": ["x64", "arm64"],
+      "label": "macOS (Universal)",
+      "assetName": "stockfish-macos-universal.tar.gz",
+      "sha256": "a1f0e3bcc5a6927a11fe6fc8e54a779754645f3c2bae2cf13420fd1957adaa77",
+      "archiveType": "tar.gz",
+      "relativeDir": "darwin",
+      "executableSubpath": "stockfish/stockfish-macos-universal",
+      "isExecutable": true
+    },
+    {
+      "key": "win32-x64",
+      "legacyKey": "win32",
+      "os": "win32",
+      "arches": ["x64"],
+      "label": "Windows (x86_64)",
+      "assetName": "stockfish-windows-x86-64-universal.zip",
+      "sha256": "3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7",
+      "archiveType": "zip",
+      "relativeDir": "win32-x64",
+      "executableSubpath": "stockfish/stockfish-windows-x86-64-universal.exe",
+      "isExecutable": false
+    },
+    {
+      "key": "win32-arm64",
+      "os": "win32",
+      "arches": ["arm64"],
+      "label": "Windows (ARM64)",
+      "assetName": "stockfish-windows-arm64-universal.zip",
+      "sha256": "8372ad3f0d7276deb2c70f801f541ec7db463219fc6d9c7592864e542aa4f401",
+      "archiveType": "zip",
+      "relativeDir": "win32-arm64",
+      "executableSubpath": "stockfish/stockfish-windows-arm64-universal.exe",
+      "isExecutable": false
+    }
+  ]
+}
